@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solace — Prototype 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #0a0d18;
+    --night-2: #10152a;
+    --moon: #d9e0ef;
+    --moon-dim: #7d88a8;
+    --sand: #b9905a;
+    --sand-dim: #6b5638;
+    --text: #e9e6dd;
+    --text-dim: #8f93a6;
+    --blood: #7a3b3b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--night);
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* ---------- Stars ---------- */
+  #stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .star{
+    position:absolute; background:var(--moon); border-radius:50%;
+    opacity:0.6; animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.15;}
+    50%{opacity:0.85;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 40px 20px 100px;
+    z-index:1;
+  }
+  .moon-wrap{
+    width:150px; height:150px; margin-bottom:36px; position:relative;
+  }
+  .moon-wrap svg{ width:100%; height:100%; }
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color: var(--sand);
+    margin-bottom:18px;
+    font-weight:400;
+  }
+  h1{
+    font-family:'Noto Serif Bengali', serif;
+    font-weight:700;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height:1.25;
+    color: var(--moon);
+    max-width: 900px;
+    text-shadow: 0 0 40px rgba(217,224,239,0.15);
+  }
+  .subheading{
+    font-family:'Noto Serif Bengali', serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    color: var(--text-dim);
+    margin-top:20px;
+    font-weight:400;
+    font-style:italic;
+    letter-spacing:0.02em;
+  }
+  .scroll-hint{
+    position:absolute;
+    bottom:40px;
+    font-size:0.75rem;
+    color:var(--moon-dim);
+    letter-spacing:0.2em;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-line{
+    width:1px; height:40px;
+    background: linear-gradient(to bottom, var(--moon-dim), transparent);
+    animation: dropline 2s ease-in-out infinite;
+  }
+  @keyframes dropline{
+    0%{opacity:0.2; transform:scaleY(0.3); transform-origin:top;}
+    50%{opacity:1; transform:scaleY(1); transform-origin:top;}
+    100%{opacity:0.2; transform:scaleY(0.3); transform-origin:top;}
+  }
+
+  /* ---------- Story ---------- */
+  .story{
+    position:relative;
+    z-index:1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 160px;
+  }
+  .story p{
+    font-family:'Noto Serif Bengali', serif;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    line-height:2.1;
+    color: var(--text);
+    margin-bottom: 2.4rem;
+    font-weight:400;
+    letter-spacing: 0.01em;
+  }
+  .story p::first-letter{
+    color: var(--sand);
+  }
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin: 3.5rem 0;
+    color: var(--moon-dim);
+  }
+  .divider .line{
+    width:60px; height:1px; background: var(--moon-dim); opacity:0.4;
+  }
+  .divider svg{ width:16px; height:16px; opacity:0.6; }
+
+  .footprints{
+    display:flex;
+    justify-content:center;
+    gap: 22px;
+    margin: 2rem 0 3rem;
+    opacity:0.5;
+  }
+  .footprints svg{ width:20px; height:28px; }
+  .footprints svg:nth-child(even){ transform: translateY(10px); }
+
+  .prayer{
+    font-family:'Noto Serif Bengali', serif;
+    font-style:italic;
+    color: var(--moon);
+    text-align:center;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height:2;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(217,224,239,0.12);
+    border-bottom: 1px solid rgba(217,224,239,0.12);
+    margin: 2rem 0 4rem;
+  }
+
+  footer{
+    text-align:center;
+    padding: 40px 20px 60px;
+    color: var(--text-dim);
+    font-size:0.8rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- Sand gradient at base ---------- */
+  .sandline{
+    position:relative;
+    height:120px;
+    background: linear-gradient(to top, rgba(185,144,90,0.12), transparent);
+    z-index:1;
+  }
+
+  @media (max-width:480px){
+    .story{ padding: 40px 20px 120px; }
+    .story p{ line-height:1.9; }
+  }
+
+  /* ---------- Shiver / tremble ---------- */
+  @keyframes shiver{
+    0%   { transform: translate(0,0) rotate(0deg); }
+    10%  { transform: translate(-1.2px, 0.6px) rotate(-0.15deg); }
+    20%  { transform: translate(1px, -0.8px) rotate(0.2deg); }
+    30%  { transform: translate(-0.9px, 1px) rotate(-0.1deg); }
+    40%  { transform: translate(1.3px, 0.4px) rotate(0.15deg); }
+    50%  { transform: translate(-0.7px, -1px) rotate(-0.2deg); }
+    60%  { transform: translate(0.8px, 0.9px) rotate(0.1deg); }
+    70%  { transform: translate(-1px, -0.5px) rotate(-0.15deg); }
+    80%  { transform: translate(0.6px, 0.7px) rotate(0.1deg); }
+    90%  { transform: translate(-0.4px, -0.3px) rotate(-0.05deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+  }
+  .shiver-in{
+    animation: shiver 0.55s ease-in-out 2, fadeUp 0.9s ease-out;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(18px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .story p{ opacity:0; }
+  .story p.revealed{ opacity:1; }
+
+  .cold-breath{
+    display:inline-block;
+    animation: coldPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes coldPulse{
+    0%,100%{ opacity:1; text-shadow: 0 0 0 rgba(217,224,239,0); }
+    50%{ opacity:0.85; text-shadow: 0 0 12px rgba(217,224,239,0.35); }
+  }
+
+  .moon-wrap.shiver-moon{
+    animation: shiver 0.6s ease-in-out 3;
+  }
+
+  /* frost/breath particles drifting up */
+  .breath-particle{
+    position:absolute;
+    bottom:0;
+    width:3px; height:3px;
+    background: var(--moon-dim);
+    border-radius:50%;
+    opacity:0;
+    animation: driftUp 6s linear infinite;
+  }
+  @keyframes driftUp{
+    0%{ opacity:0; transform: translateY(0) translateX(0); }
+    10%{ opacity:0.5; }
+    90%{ opacity:0.3; }
+    100%{ opacity:0; transform: translateY(-140px) translateX(var(--dx, 20px)); }
+  }
+
+  .prayer.shiver-in{
+    animation: shiver 0.7s ease-in-out 3, fadeUp 1s ease-out;
+  }
+
+  .divider svg{
+    animation: coldPulse 2.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .story p, .prayer, .moon-wrap, .divider svg{ animation:none !important; opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<section class="hero">
+  <div class="eyebrow">Solace · Prototype 1</div>
+  <div class="moon-wrap" id="moonWrap">
+    <svg id="moon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d9e0ef" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#d9e0ef" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="95" fill="url(#glow)"/>
+      <circle id="moonBody" cx="100" cy="100" r="60" fill="#d9e0ef"/>
+      <circle id="moonShadow" cx="100" cy="100" r="60" fill="#0a0d18"/>
+    </svg>
+  </div>
+  <div id="breathParticles" style="position:absolute; inset:0; overflow:hidden; pointer-events:none;"></div>
+  <h1><span class="cold-breath">নিঃসঙ্গতা ও একাকীত্ব</span></h1>
+  <p class="subheading">এক পূর্ণিমার চাঁদ, যা একদিন অমাবস্যা হয়ে গিয়েছিল</p>
+  <div class="scroll-hint">
+    <span>নিচে স্ক্রল করো</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<article class="story">
+
+  <p>তুমি কি জানো, মেঘগুলো চাঁদকে কত সুন্দর করে ঢেকে দিয়েছিল? আমারও একদিন একটা পরিপূর্ণ চাঁদ ছিল। কিন্তু সেই চাঁদ আজ অমাবস্যার জ্যোৎস্নার মতো হয়ে গেছে। সেদিন আমি পথ ভুলে চলে গিয়েছিলাম বহু দূরে, দূর সমুদ্রে। মায়ের সেই ছাপ হয়তো এখনও আছে সেখানে।</p>
+
+  <p>তুমি ছিলে স্রোত। আমার দেওয়া বালির গায়ে লাগা দাগ তুমি এক নিমেষেই মুছে দিতে পারতে। অথচ সেই সমুদ্র ছিল শুধু মরুভূমির মাঝে থাকা একটা মরীচিকা। আমি তখন একা, ক্লান্ত হয়ে বসেছিলাম সমুদ্রের তীরে। তোমার আওয়াজটাকেই একমাত্র সঙ্গী ভেবেছিলাম।</p>
+
+  <div class="divider">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3z"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <p>কিন্তু কী নির্মম পরিহাস — আমি যাকে সমুদ্র ভেবেছিলাম, সেটা ছিল পূর্ণিমার রাতে দেখা একটা মরীচিকা মাত্র। আজ আমি সেই মরুভূমির বালিতে পা রেখে হাঁটছি, আমার সেই ক্লান্ত পা নিয়ে। সেই রাত যেন দূর সময়ের মতো, কিন্তু কখনও কখনও তত দূরেও নয়।</p>
+
+  <div class="footprints" aria-hidden="true">
+    <svg viewBox="0 0 24 32" fill="var(--sand)"><ellipse cx="12" cy="8" rx="6" ry="8"/><ellipse cx="12" cy="24" rx="7" ry="9"/></svg>
+    <svg viewBox="0 0 24 32" fill="var(--sand)"><ellipse cx="12" cy="8" rx="6" ry="8"/><ellipse cx="12" cy="24" rx="7" ry="9"/></svg>
+    <svg viewBox="0 0 24 32" fill="var(--sand)"><ellipse cx="12" cy="8" rx="6" ry="8"/><ellipse cx="12" cy="24" rx="7" ry="9"/></svg>
+    <svg viewBox="0 0 24 32" fill="var(--sand)"><ellipse cx="12" cy="8" rx="6" ry="8"/><ellipse cx="12" cy="24" rx="7" ry="9"/></svg>
+  </div>
+
+  <p>আমি ছিলাম একজন ক্লান্ত জাযাবর। তুমি ছিলে নির্বাক সমুদ্রের ঢেউ, যার জন্য পুরো আকাশটাই ছিল একটা জগৎ। আর আমাকে করে দিলে অন্ধকার। প্রেমিক থেকে হয়ে গেলাম সেই ভীতু শিশু, যে অন্ধকারকে ভয় পায়।</p>
+
+  <p>আমি খুব চেষ্টা করি নিজেকে আরও ক্লান্ত করে তোলার, যাতে এই ভয়াবহ রাতগুলোকে এড়িয়ে যেতে পারি। কিন্তু আজ আবার সেই রাতের সাথে আমার দেখা হয়ে গেল, কারণ আজ আমি কাজ করিনি। আজ ক্লান্তিও আমাকে রেহাই দিল না। রাতটাকে তাই আর এড়াতে পারলাম না। আর তাই সেই সমুদ্রের পাড়ে আমার ফেলে আসা পায়ের ছাপটাই মনে পড়ে যায়।</p>
+
+  <div class="prayer">
+    আল্লাহ, তুমি আমাকে শক্তি দাও —<br>
+    এই পরিস্থিতি থেকে উত্তরণের শক্তি।<br>
+    আমি যে সহ্যের সীমা ছাড়িয়ে যাচ্ছি।<br>
+    আমি সেই ক্লান্ত জাযাবর, আর পারছি না।<br>
+    আল্লাহ, আমাকে ধৈর্য দাও। আমাকে শক্তি দাও।
+  </div>
+
+</article>
+
+<div class="sandline"></div>
+
+<footer>solace · প্রোটোটাইপ ১</footer>
+
+<script>
+  // scatter stars
+  const starsContainer = document.getElementById('stars');
+  const starCount = 90;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2 + 1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*70 + '%';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  // moon phase shifts from full to crescent as user scrolls through the story
+  // mirrors the "purnima -> amavasya" theme
+  const moonShadow = document.getElementById('moonShadow');
+  function updateMoon(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.min(scrollTop / (docHeight*0.6), 1); // 0 = full moon, 1 = crescent
+    const offset = progress * 90; // shift the black circle to eclipse the moon
+    moonShadow.setAttribute('cx', 100 + offset);
+  }
+  window.addEventListener('scroll', updateMoon, { passive:true });
+  updateMoon();
+
+  // shiver-on-reveal: every paragraph, the divider, footprints and the prayer
+  // tremble into view like a cold body flinching
+  const revealTargets = document.querySelectorAll('.story p, .prayer, .divider');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed', 'shiver-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+  revealTargets.forEach(el => io.observe(el));
+
+  // the moon itself shivers once, shortly after load, like the opening chill
+  const moonWrap = document.getElementById('moonWrap');
+  setTimeout(()=> moonWrap.classList.add('shiver-moon'), 900);
+
+  // ambient cold-breath particles drifting up from the hero
+  const breathContainer = document.getElementById('breathParticles');
+  function spawnParticle(){
+    const p = document.createElement('div');
+    p.className = 'breath-particle';
+    p.style.left = (20 + Math.random()*60) + '%';
+    p.style.setProperty('--dx', (Math.random()*40 - 20) + 'px');
+    p.style.animationDuration = (4 + Math.random()*4) + 's';
+    breathContainer.appendChild(p);
+    setTimeout(()=> p.remove(), 9000);
+  }
+  setInterval(spawnParticle, 500);
+  for(let i=0;i<8;i++) setTimeout(spawnParticle, i*300);
+
+  // occasional whole-page shiver, like a sudden chill passing through —
+  // subtle, infrequent, never during active reading interaction
+  let lastShiver = 0;
+  window.addEventListener('scroll', ()=>{
+    const now = Date.now();
+    if(now - lastShiver > 7000 && Math.random() < 0.15){
+      lastShiver = now;
+      document.body.style.animation = 'shiver 0.5s ease-in-out 1';
+      setTimeout(()=> document.body.style.animation = '', 550);
+    }
+  }, { passive:true });
+</script>
+
+</body>
+</html>
